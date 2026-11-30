@@ -50,6 +50,10 @@ public:
     bool pescarPeixeEm(Vector2 pos, Peixe& pescado);
     unsigned int quantidadePeixes() const;
 
+    // Usados pela interface gráfica para desenhar o mapa
+    const std::vector<Object>& getObjetos() const;
+    const std::vector<Peixe>& getPeixes() const;
+
     void printMapa() const;
 };
 
