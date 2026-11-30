@@ -71,20 +71,22 @@ void Jogo::game_intro() {
         std::getline(std::cin, nome);
         modoJogo();
         if (nome.empty()) continue;
-        std::cout << "Tem certeza que quer se chamar " << nome << "? (s/n) ";
+        std::cout << "Tem certeza que quer se chamar " << nome << "? (s/n) " << std::flush;
         answer = lerTecla();
-        std::cout << answer << std::endl;
+        std::cout << answer << std::endl << std::flush;
     }
     player.setNome(nome);
 
     std::cout << "\nCerto, " << player.getNome()
-              << ". Primeiro, a sua ferramenta mais importante: a vara de pesca!" << std::endl;
+              << ". Primeiro, a sua ferramenta mais importante: a vara de pesca!" << std::endl << std::flush;
     std::cout << "Toma essa aqui. Nao e a mais bonita, mas pega os peixes pequenos.\n" << std::endl;
 
     player.addRod(std::make_unique<Rod>());
     player.getRod()->itemDescription();
 
-    std::cout << "\nE leve tambem umas minhocas. Cada fisgada gasta uma isca.\n" << std::endl;
+    sleep(4);
+
+    std::cout << "\nE leve tambem umas minhocas. Cada fisgada gasta uma isca.\n" << std::endl << std::flush;
     player.addIsca(std::make_unique<Isca>("Minhoca", "Isca simples. Aumenta um pouco a zona de fisgada.",
                                           5, 2, 5));
 
@@ -220,7 +222,7 @@ void Jogo::mercado() {
     if (podres > 0)
         std::cout << "\n" << podres << " peixe(s) podre(s) vao para o lixo." << std::endl;
 
-    std::cout << "\nVender tudo? (s/n) ";
+    std::cout << "\nVender tudo? (s/n) " << std::flush;
     char c = lerTecla();
     std::cout << c << std::endl;
     if (c == 's' || c == 'S') {
@@ -261,7 +263,7 @@ void Jogo::loja() {
     };
 
     limparTela();
-    std::cout << "=== LOJA ===   Carteira: $" << player.getCarteira() << "\n" << std::endl;
+    std::cout << "=== LOJA ===   Carteira: $" << player.getCarteira() << "\n" << std::endl << std::flush;
     for (unsigned int i = 0; i < ofertas.size(); i++) {
         std::cout << "[" << i + 1 << "] " << ofertas[i].nome << " - $" << ofertas[i].preco;
         if (ofertas[i].profundidade > 0)
@@ -305,8 +307,8 @@ void Jogo::dormir() {
 
 void Jogo::falarComNpc() {
     limparTela();
-    std::cout << "=== " << npc->getNome() << " ===\n\n";
-    std::cout << "\"" << npc->fala() << "\"\n" << std::endl;
+    std::cout << "=== " << npc->getNome() << " ===\n\n" << std::flush;
+    std::cout << "\"" << npc->fala() << "\"\n" << std::endl << std::flush;
 
     if (!npc->temMissao()) {
         esperarTecla();
@@ -316,10 +318,10 @@ void Jogo::falarComNpc() {
 
     const Missao& missao = npc->missaoAtual();
     unsigned int tenho = player.contarPeixes(missao.tipo);
-    std::cout << "Missao: " << missao.pedido << "\n";
-    std::cout << "Recompensa: $" << missao.recompensa << "\n";
+    std::cout << "Missao: " << missao.pedido << "\n" << std::flush;
+    std::cout << "Recompensa: $" << missao.recompensa << "\n" << std::flush;
     std::cout << "Voce tem " << tenho << "/" << missao.quantidade
-              << " (peixes podres nao contam)\n" << std::endl;
+              << " (peixes podres nao contam)\n" << std::endl << std::flush;
 
     if (tenho < missao.quantidade) {
         mensagem = "Missao do " + npc->getNome() + ": " + missao.pedido;
@@ -387,7 +389,7 @@ void Jogo::run_game() {
     limparTela();
     if (venceu) {
         std::cout << "PARABENS, " << player.getNome() << "! Voce pescou o Dourado em "
-                  << dia << " dia(s)!\n" << std::endl;
+                  << dia << " dia(s)!\n" << std::endl << std::flush;
     }
     std::cout << "Fim de jogo. Obrigado por jogar Fishz!" << std::endl;
     std::cout << "Missoes concluidas para o " << npc->getNome() << ": "
