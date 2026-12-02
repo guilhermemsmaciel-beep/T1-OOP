@@ -29,6 +29,11 @@ public:
     bool esgotou() const;       // o peixe cansou de esperar e fugiu
     unsigned int getIntervaloMs() const;
     unsigned int getZonaTamanho() const;
+
+    // Usados pela interface gráfica para desenhar a barra
+    unsigned int getZonaInicio() const;
+    unsigned int getMarcador() const;
+    static unsigned int getLargura();
     std::string desenhar() const;
 };
 

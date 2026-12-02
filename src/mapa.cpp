@@ -81,10 +81,16 @@ void Mapa::loadMapa() {
     objetos.clear();
     peixes.clear();
 
-    // Separa os símbolos especiais do grid: viram objetos ou o ponto de spawn
+    // Separa os símbolos especiais do grid: viram objetos ou o ponto de spawn.
+    // Letras dentro de colchetes são placas ([MERCADO], [LOJA]) e ficam como texto.
     for (unsigned int y = 0; y < current_mapa.size(); y++) {
+        bool naPlaca = false;
         for (unsigned int x = 0; x < current_mapa[y].size(); x++) {
             char& c = current_mapa[y][x];
+            if (c == '[') naPlaca = true;
+            if (c == ']') naPlaca = false;
+            if (naPlaca) continue;
+
             if (c == 'O' || c == '$' || c == 'L' || c == 'H' || c == 'N') {
                 objetos.emplace_back(Vector2(x, y), c);
                 c = ' ';
@@ -159,6 +165,14 @@ bool Mapa::pescarPeixeEm(Vector2 pos, Peixe& pescado) {
 
 unsigned int Mapa::quantidadePeixes() const {
     return peixes.size();
+}
+
+const std::vector<Object>& Mapa::getObjetos() const {
+    return objetos;
+}
+
+const std::vector<Peixe>& Mapa::getPeixes() const {
+    return peixes;
 }
 
 void Mapa::printMapa() const {

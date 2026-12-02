@@ -42,6 +42,18 @@ unsigned int Fisgada::getZonaTamanho() const {
     return zona_tamanho;
 }
 
+unsigned int Fisgada::getZonaInicio() const {
+    return zona_inicio;
+}
+
+unsigned int Fisgada::getMarcador() const {
+    return marcador;
+}
+
+unsigned int Fisgada::getLargura() {
+    return LARGURA;
+}
+
 std::string Fisgada::desenhar() const {
     const std::string verde = "\033[42m";
     const std::string normal = "\033[0m";
